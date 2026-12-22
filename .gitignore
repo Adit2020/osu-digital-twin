@@ -12,5 +12,11 @@ test-results/
 __pycache__/
 .DS_Store
 docs/.obsidian/
-data/raw/
-data/local/
+**/data/raw/
+**/data/local/
+**/public/generated/
+artifacts/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo

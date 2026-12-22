@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f3" />
+    <link rel="icon" href="data:," />
+    <title>Ohio State Campus Explorer</title>
+  </head>
+  <body>
+    <header class="page-header">
+      <div>
+        <p class="location">Columbus, Ohio</p>
+        <h1>Ohio State Campus Explorer</h1>
+      </div>
+      <fieldset class="mode-control">
+        <legend>Building data</legend>
+        <div class="mode-options">
+          <label><input type="radio" name="mode" value="overture" checked />Overture</label>
+          <label><input type="radio" name="mode" value="baseline" />OpenFreeMap</label>
+        </div>
+      </fieldset>
+    </header>
+    <main class="workspace">
+      <section class="map-panel" aria-label="Campus map">
+        <div id="map" aria-label="Interactive Columbus campus map"></div>
+        <div class="map-actions">
+          <button id="reset" type="button" disabled>Reset view</button>
+          <button id="top-down" type="button" disabled>Top-down</button>
+        </div>
+        <p id="map-status" class="map-status" role="status">Loading campus map…</p>
+      </section>
+      <aside class="sidebar" aria-label="Building information">
+        <section class="details" aria-labelledby="selection-title" aria-live="polite">
+          <p class="section-label">Selected building</p>
+          <h2 id="selection-title">Select a building</h2>
+          <p id="selection-hint">Choose a footprint on the map or use the building list.</p>
+          <dl id="selection-fields" hidden>
+            <dt>Overture GERS ID</dt>
+            <dd id="source-id" class="source-id"></dd>
+            <dt>Height</dt>
+            <dd id="selection-height"></dd>
+            <dt>Source release</dt>
+            <dd id="selection-source"></dd>
+          </dl>
+        </section>
+        <section class="buildings" aria-labelledby="buildings-title">
+          <h2 id="buildings-title">Buildings</h2>
+          <label for="search">Find by name or ID</label>
+          <input id="search" type="search" placeholder="Search buildings" disabled />
+          <p id="building-status" class="muted" role="status">Loading building list…</p>
+          <ul id="building-list"></ul>
+          <button id="show-more" type="button" hidden>Show more buildings</button>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <p>Independent campus prototype. Heights may be approximate.</p>
+      <p>
+        Basemap <a href="https://openfreemap.org/">OpenFreeMap</a>,
+        <a href="https://openmaptiles.org/">© OpenMapTiles</a> and
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.
+        Buildings <a href="https://docs.overturemaps.org/attribution/#buildings">Overture Maps and contributing datasets</a>
+        under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.
+      </p>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
