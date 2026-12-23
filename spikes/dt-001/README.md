@@ -1,33 +1,44 @@
-# DT-001 campus feasibility prototype
+# Ohio State Campus Explorer · local DT-002 viewer
 
-Run these from the repository root. Use a supported Node version accepted by `package.json`, npm, and `uv` with Python 3.13. `uv` can use an installed Python 3.13 or provision one in its own cache. This spike uses the public npm registry, Overture catalog, and OpenFreeMap service without credentials.
+Run from the repository root. The verified run used Node 25.2.1, npm 11.6.2, uv 0.11.14, Python 3.13.13 and the cached tools in [python.sh](scripts/python.sh). Use the installed dependencies or restore them from the lockfile with `npm ci --offline` if the npm cache is populated. The uv cache path below is the one on this machine.
 
 ```sh
 cd spikes/dt-001
-npm ci
-npm run data:download
-npm run data:normalize
-npm run build
-npm run preview
-```
-
-Open [the local viewer](http://127.0.0.1:4173/). Use `npm run dev` in place of build and preview when editing. Both servers bind to the same loopback address and port, so run one at a time.
-
-## Data and comparison
-
-- `npm run data:download` uses Python 3.13 and Overture CLI `2.2.0` to query the public STAC catalog for the Buildings `building` type in release `2026-12-16.0`. The exact command and bounds are in [download.sh](scripts/download.sh). It keeps an existing raw extract and release sidecar. Archive both locally for replay because published releases expire.
-- `npm run data:normalize` validates WGS84 footprints, keeps full geometries intersecting the smaller campus focus box, and writes `public/generated/buildings.geojson` plus `data/local/coverage.json`. The report contains the actual release, acquisition date, bounds, counts, supplier names, and checksums. The bounding boxes include neighboring buildings. A footprint count measures the extract, rather than university ownership or surveyed campus coverage.
-- The normalized data preserves the Overture record ID, version, contributor records, and release. `overture:<GERS ID>` is the prototype feature ID. `canonicalId` is independently nullable for a later registry. The original height and floor count remain available separately from the extrusion height. Source heights are supplied upstream. The floor estimate is 3.5 m per floor and the display-only fallback is 7 m.
-- Use **Overture** to click or tap local buildings. Search or use the keyboard in the building list to see the same record. **OpenFreeMap** compares tile-derived extrusions on the same basemap and camera. Use **Reset view** before both captures for a like-for-like comparison. **Top-down** removes pitch and rotation for footprint inspection.
-- [Overture Buildings attribution](https://docs.overturemaps.org/attribution/#buildings) and [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) apply to the local extract. The source contributors in this extract include Esri Community Maps, Microsoft ML Building Footprints, OpenStreetMap, and USGS 3DEP LiDAR. The basemap carries OpenFreeMap, OpenMapTiles, and OpenStreetMap attribution. Raw and normalized geography, build outputs, dependencies, and test artifacts are Git-ignored.
-
-## Verification
-
-```sh
+export UV_OFFLINE=1 UV_CACHE_DIR=/tmp/dt001-uv-cache
+npm run data:compile
 npm run lint
 npm run typecheck
 npm test
 npm run build
+npm run preview -- --port 4174
 ```
 
-For a browser smoke test, run `npm run preview` and check the map and building list at desktop and phone sizes. Switch the source without moving the camera, select a footprint, select the same record from the list, and check zoom, rotation, pitch, and reset. Block OpenFreeMap to check local geometry and disable WebGL to check the keyboard-accessible list. See [DT-001](../../docs/tasks/DT-001.md) for the recorded runs, landmark review, and screenshot filenames.
+Open [the local production preview](http://127.0.0.1:4174/). Stop an existing preview first if reusing the port. For edits, use `npm run dev -- --port 4174`. The optional OpenFreeMap context and comparison need internet access. Offline, the plain map shows local outlines. Choose a teal building or search by name or venue alias and tab to a result. Red marks all selected parts. OpenFreeMap compares tile-derived buildings at the same camera. Switch back to Overture to pick local buildings.
+
+## Inputs and archive
+
+Keep the original ignored `data/raw/campus-buildings.geojson` and `.geojson.state` together on the project machine. The [DT-002 pin](../../docs/tasks/DT-002.md#offline-replay-and-rollback) includes the exact acquisition metadata. Preserve the sidecar bytes even when moving directories. Never substitute a fresh download. The original [DT-001 acquisition and normalization](../../docs/tasks/DT-001.md#source-and-coverage) remain available at `1d759d9`.
+
+The compiler checks both files, replays the original normalizer in memory, and checks the normalized hash and any existing `public/generated/buildings.geojson`. It joins [authored reviews](registry/review.json) to whole outlines. Each link inherits the file's release key, reviewer and date. Geometry uses normalized WKB equality for duplicates. An unresolved positive-area intersection with a verified outline blocks compilation. Every active mapped ID needs exactly one primary. For corrections preserve the previous archive and record the previous owner in `correction.from`, previous `snapshotId` and review `reason` on the changed link. Never remint an identity for a rename.
+
+Keep the crosswalk, snapshots, captures and derived builds local pending rights review. The archive is `data/local/snapshots/<id>/`. Each manifest has the original input hashes, a canonical review hash, script hashes, toolchain, credits, bounds, counts and file hashes. IDs hash the sorted manifest inputs and documents before adding IDs and payload hashes. Set-like arrays sort by key or canonical JSON, and geometry order stays intact. Compilation validates the staged files and identity continuity against the selected archive before atomically replacing `data/local/current`. Vite freezes that choice at startup and bundles the expected manifest digest. Rebuild after changing snapshots.
+
+## Rollback
+
+Stop the preview. From the spike directory with the same offline environment, set `prior` to a known complete archived snapshot for this schema. The example restores the verified DT-002 snapshot. The validation step reads all files before switching the selector. Keep both directories intact.
+
+```sh
+prior=a5f5ebbf825c2ded6fd062a279e4295d8c61aebe266044f37a6fd6de16facd19
+PYTHONPATH=scripts sh scripts/python.sh - "$prior" <<'PY'
+import sys
+from snapshot import ARCHIVE, validate, atomic_write
+prior = sys.argv[1]
+validate(ARCHIVE / "snapshots" / prior, prior)
+atomic_write(ARCHIVE / "current", (prior + "\n").encode())
+PY
+npm run build && npm run preview -- --port 4174
+```
+
+For a missing archive, use a separate worktree at the matching local revision with copies of the original raw pair, the cached dependencies and the replay commands above. Do not edit the pin or mix individual files between snapshots.
+
+[Overture Buildings credits](https://docs.overturemaps.org/attribution/#buildings) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · [Verification and limitations](../../docs/tasks/DT-002.md#implementation-evidence)

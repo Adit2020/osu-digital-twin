@@ -1,11 +1,12 @@
 import { AttributionControl, Map as MapLibre, NavigationControl, setWorkerUrl, type CameraOptions, type GeoJSONSource, type StyleSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import { mapFootprints, type Building } from './buildings';
+import type { mapFootprints, Building } from './buildings';
 
 export type Mode = 'overture' | 'baseline';
 
 const BASE_STYLE_URL = 'https://tiles.openfreemap.org/styles/bright';
 const BASE_SOURCE = 'openmaptiles';
+const CONTEXT = 'local-context';
 const LOCAL_LAYER = 'overture-buildings';
 const BASE_LAYER = 'openfreemap-buildings';
 const CAMPUS_VIEW: CameraOptions = {
@@ -38,15 +39,15 @@ async function loadBasemap() {
 
 export async function createCampusMap(
   container: HTMLElement,
-  onSelect: (id: string) => void,
+  onPick: (ids: string[]) => void,
+  onBasemap: (available: boolean) => void,
   onStatus: (message: string) => void,
 ) {
-  const basemap = await loadBasemap();
   setWorkerUrl(workerUrl);
   const map = new MapLibre({
     ...CAMPUS_VIEW,
     container,
-    style: basemap ?? plainStyle,
+    style: plainStyle,
     hash: 'view',
     minZoom: 13,
     maxZoom: 20,
@@ -56,11 +57,11 @@ export async function createCampusMap(
   map.addControl(new NavigationControl({ visualizePitch: true }), 'bottom-right');
   map.addControl(new AttributionControl({ compact: true }), 'bottom-left');
 
-  let basemapFailed = !basemap;
+  let basemapFailed = false;
   map.on('error', (event) => {
     console.warn('Campus map resource error', event.error);
     basemapFailed = true;
-    onStatus('Basemap unavailable. Local buildings and the list can still be used.');
+    onStatus('Some map resources are unavailable.');
   });
   map.on('webglcontextlost', () => onStatus('3D view interrupted. Use the building list.'));
   map.on('webglcontextrestored', () => onStatus(basemapFailed ? 'Basemap unavailable.' : ''));
@@ -77,29 +78,43 @@ export async function createCampusMap(
     map.remove();
     throw error;
   }
-  const beforeLabel = map.getStyle().layers.find((layer) => layer.type === 'symbol')?.id;
-  const buildingColor = '#9c9691';
-  map.addSource('campus', {
-    type: 'geojson',
-    data: mapFootprints([]),
-    promoteId: 'buildingId',
-    attribution: 'Overture Maps Buildings · ODbL 1.0',
-  });
-  map.addLayer({
-    id: LOCAL_LAYER,
-    type: 'fill-extrusion',
-    source: 'campus',
-    paint: {
-      'fill-extrusion-color': ['case', ['boolean', ['feature-state', 'selected'], false], '#b42339', buildingColor],
-      'fill-extrusion-height': ['get', 'height'],
-    },
-  }, beforeLabel);
-  if (basemap) {
+  let mode: Mode = 'overture';
+  let highlighted: string[] = [];
+  const buildingColor = '#a69e97';
+  for (const id of [CONTEXT, LOCAL_LAYER]) {
+    map.addSource(id, {
+      type: 'geojson', data: { type: 'FeatureCollection', features: [] },
+      promoteId: 'renderId', attribution: 'Overture Maps Buildings · ODbL 1.0',
+    });
     map.addLayer({
-      id: BASE_LAYER,
-      type: 'fill-extrusion',
-      source: BASE_SOURCE,
-      'source-layer': 'building',
+      id, type: 'fill-extrusion', source: id,
+      paint: {
+        'fill-extrusion-color': id === CONTEXT ? buildingColor
+          : ['case', ['boolean', ['feature-state', 'selected'], false], '#d31936', '#246879'],
+        'fill-extrusion-height': ['get', 'height'],
+      },
+    });
+  }
+  function setMode(next: Mode) {
+    mode = next;
+    for (const layer of [CONTEXT, LOCAL_LAYER]) {
+      map.setLayoutProperty(layer, 'visibility', mode === 'overture' ? 'visible' : 'none');
+    }
+    if (map.getLayer(BASE_LAYER)) map.setLayoutProperty(BASE_LAYER, 'visibility', mode === 'baseline' ? 'visible' : 'none');
+  }
+
+  // Add optional cartography around the local layers without replacing their sources or state.
+  void loadBasemap().then(style => {
+    if (!style) throw new Error('No context style');
+    for (const [id, source] of Object.entries(style.sources)) map.addSource(id, source);
+    if (style.glyphs) map.setGlyphs(style.glyphs);
+    if (typeof style.sprite === 'string') map.setSprite(style.sprite);
+    for (const layer of style.layers) {
+      if (layer.type === 'background') continue;
+      map.addLayer(layer, layer.type === 'symbol' ? undefined : CONTEXT);
+    }
+    map.addLayer({
+      id: BASE_LAYER, type: 'fill-extrusion', source: BASE_SOURCE, 'source-layer': 'building',
       filter: ['!=', ['get', 'hide_3d'], true],
       layout: { visibility: 'none' },
       paint: {
@@ -107,35 +122,40 @@ export async function createCampusMap(
         'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 0],
         'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
       },
-    }, beforeLabel);
-  }
+    }, CONTEXT);
+    setMode(mode);
+    onBasemap(true);
+  }).catch(error => {
+    console.warn('Optional context unavailable', error);
+    basemapFailed = true;
+    onBasemap(false);
+    onStatus('Basemap unavailable.');
+  });
 
-  let mode: Mode = 'overture';
-  let selected: string | null = null;
-  map.on('click', LOCAL_LAYER, (event) => {
-    const id = event.features?.[0]?.id;
-    if (mode === 'overture' && typeof id === 'string') onSelect(id);
+  map.on('click', ({ point: { x, y } }) => {
+    if (mode !== 'overture') return;
+    const hits = map.queryRenderedFeatures([[x - 3, y - 3], [x + 3, y + 3]], { layers: [LOCAL_LAYER] });
+    onPick(hits.flatMap(hit => typeof hit.id === 'string' ? hit.id : []));
   });
   map.on('mouseenter', LOCAL_LAYER, () => { map.getCanvas().style.cursor = 'pointer'; });
   map.on('mouseleave', LOCAL_LAYER, () => { map.getCanvas().style.cursor = ''; });
-  onStatus(basemapFailed ? 'Basemap unavailable. Local buildings and the list can still be used.' : '');
+  onStatus('');
+
+  function highlight(ids: string[]) {
+    for (const id of highlighted) map.removeFeatureState({ source: LOCAL_LAYER, id }, 'selected');
+    highlighted = ids;
+    for (const id of ids) map.setFeatureState({ source: LOCAL_LAYER, id }, { selected: true });
+  }
 
   return {
-    setBuildings(buildings: Building[]) {
-      map.getSource<GeoJSONSource>('campus')?.setData(mapFootprints(buildings));
+    setBuildings(data: ReturnType<typeof mapFootprints>, verified: boolean) {
+      map.getSource<GeoJSONSource>(verified ? LOCAL_LAYER : CONTEXT)?.setData(data);
+      if (verified) highlight(highlighted);
     },
-    setMode(nextMode: Mode) {
-      mode = nextMode;
-      map.setLayoutProperty(LOCAL_LAYER, 'visibility', mode === 'overture' ? 'visible' : 'none');
-      if (basemap) map.setLayoutProperty(BASE_LAYER, 'visibility', mode === 'baseline' ? 'visible' : 'none');
-    },
-    setSelection(building: Building | null, center = false) {
-      if (selected !== null) map.removeFeatureState({ source: 'campus', id: selected }, 'selected');
-      selected = building?.id ?? null;
-      if (building) {
-        map.setFeatureState({ source: 'campus', id: building.id }, { selected: true });
-        if (center) map.jumpTo({ center: building.properties.anchor });
-      }
+    setMode,
+    setSelection(building: Building, center: boolean) {
+      highlight(building.parts.map(p => p.renderId));
+      if (center && building.anchor) map.jumpTo({ center: building.anchor });
     },
     reset() { map.jumpTo(CAMPUS_VIEW); },
     setTopDown() { map.jumpTo({ pitch: 0, bearing: 0 }); },

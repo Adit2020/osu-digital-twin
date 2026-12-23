@@ -1,13 +1,12 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './style.css';
-import { describeHeight, loadBuildings, type Building } from './buildings';
+import { describeHeight, matches, resolvePick, type Building, type Catalog } from './buildings';
+import { loadSnapshot } from './snapshot';
 import { createCampusMap, type Mode } from './campus-map';
-
-const PAGE_SIZE = 40;
 
 function element<T extends HTMLElement = HTMLElement>(id: string): T {
   const node = document.getElementById(id);
-  if (!node) throw new Error(`Missing required page element ${id}`);
+  if (!node) throw new Error('Missing required page element ' + id);
   return node as T;
 }
 
@@ -15,126 +14,174 @@ const reset = element<HTMLButtonElement>('reset');
 const topDown = element<HTMLButtonElement>('top-down');
 const search = element<HTMLInputElement>('search');
 const list = element<HTMLUListElement>('building-list');
-const showMore = element<HTMLButtonElement>('show-more');
 const buildingStatus = element('building-status');
 const mapStatus = element('map-status');
 const selectionHint = element('selection-hint');
 const modeOptions = document.querySelectorAll<HTMLInputElement>('input[name="mode"]');
 
-let mode: Mode = new URLSearchParams(window.location.search).get('mode') === 'baseline' ? 'baseline' : 'overture';
+let mode: Mode = 'overture';
 let campusMap: Awaited<ReturnType<typeof createCampusMap>> | undefined;
-let buildings: Building[] = [];
-let byId = new Map<string, Building>();
-let selected: Building | null = null;
-let visibleCount = PAGE_SIZE;
-let statusMessage = 'Loading campus map…';
+let catalog: Catalog | undefined;
+let selected: Building | undefined;
+let verified = false;
+let mapMessage = 'Loading campus map…';
+let geometryMessage = '';
+let backgroundMessage = '';
+let registryMessage = '';
+let pickMessage = '';
 
-function updateMapStatus() {
-  mapStatus.textContent = statusMessage;
-  mapStatus.hidden = !statusMessage;
+function updateStatus() {
+  mapStatus.textContent = [mapMessage, geometryMessage, backgroundMessage, pickMessage].filter(Boolean).join(' ');
+  mapStatus.hidden = !mapStatus.textContent;
+  selectionHint.hidden = !!selected && mode === 'overture';
+  if (registryMessage) selectionHint.textContent = registryMessage;
+  else if (!campusMap || !verified) selectionHint.textContent = 'Use the building list to search by name or alias.';
+  else selectionHint.textContent = mode === 'baseline'
+    ? 'Comparison view. Switch to Overture for map selection.'
+    : 'Choose a teal building on the map or search the list.';
 }
 
-function updateSelectionHint() {
-  selectionHint.hidden = mode === 'overture' && selected !== null;
-  selectionHint.textContent = mode === 'overture'
-    ? 'Choose a footprint on the map or use the building list.'
-    : 'Use the building list or switch to Overture for map selection.';
+function field(title: string, value: string, code = false) {
+  const term = document.createElement('dt');
+  term.textContent = title;
+  const description = document.createElement('dd');
+  description.textContent = value;
+  if (code) description.className = 'source-id';
+  element('selection-fields').append(term, description);
 }
 
-function selectBuilding(building: Building, center = false) {
+function selectBuilding(building: Building, fromList: boolean) {
   selected = building;
-  const { properties } = building;
-  element('selection-title').textContent = properties.name ?? 'Unknown building';
-  updateSelectionHint();
-  element('source-id').textContent = properties.source.id;
-  element('selection-height').textContent = describeHeight(properties);
-  element('selection-source').textContent = properties.source.release;
-  element('selection-fields').hidden = false;
-  for (const button of list.querySelectorAll('button[data-building-id]')) {
-    button.setAttribute('aria-pressed', String(button.getAttribute('data-building-id') === building.id));
+  pickMessage = '';
+  element('selection-title').textContent = building.name;
+  const details = element('selection-fields');
+  details.replaceChildren();
+  details.hidden = false;
+  if (building.aliases.length) field('Also listed as', building.aliases.map(a => a.name).join(' · '));
+  if (building.address) field('Address', building.address);
+  if (building.decision === 'unavailable' && building.reason) field('Location unavailable', building.reason);
+  for (const p of building.parts) {
+    field(p.role === 'primary' ? 'Primary height' : 'Additional footprint height', describeHeight(p));
+    field('Height notes', p.rationale);
+    field('Source name', p.name ?? 'Unknown');
+    field('Overture ' + p.source.release + ' · v' + p.version, p.upstreamId, true);
   }
-  campusMap?.setSelection(building, center);
+  field('Building ID', building.id, true);
+  details.dataset.buildingId = building.id;
+  if (!fromList && search.value) {
+    search.value = '';
+    renderList();
+  }
+  for (const button of list.querySelectorAll<HTMLButtonElement>('button')) {
+    const active = button.dataset.buildingId === building.id;
+    button.setAttribute('aria-pressed', String(active));
+    if (active && !fromList) list.scrollTop = button.offsetTop - list.offsetTop;
+  }
+  if (!fromList) element('sidebar').scrollTop = 0;
+  updateStatus();
+  campusMap?.setSelection(building, fromList);
 }
 
 function renderList() {
-  const term = search.value.trim().toLowerCase();
-  const matches = buildings.filter(({ id, properties }) =>
-    (properties.name ?? 'Unknown building').toLowerCase().includes(term)
-    || id.toLowerCase().includes(term)
-    || properties.canonicalId?.toLowerCase().includes(term),
-  );
-  const shown = matches.slice(0, visibleCount);
-  list.replaceChildren(...shown.map((building) => {
+  if (!catalog) return;
+  const results = matches(catalog.data, search.value).sort((a, b) => a.name.localeCompare(b.name, 'en-US'));
+  list.replaceChildren(...results.map(building => {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.buildingId = building.id;
     button.setAttribute('aria-pressed', String(building.id === selected?.id));
-    button.textContent = building.properties.name ?? `Unknown building · ${building.properties.source.id.slice(0, 8)}`;
+    button.textContent = building.name;
+    if (building.aliases.length) {
+      const aliases = document.createElement('small');
+      aliases.textContent = building.aliases.map(a => a.name).join(' · ');
+      button.append(aliases);
+    }
     button.addEventListener('click', () => selectBuilding(building, true));
     item.append(button);
     return item;
   }));
-  showMore.hidden = matches.length <= shown.length;
-  buildingStatus.textContent = matches.length
-    ? `${shown.length.toLocaleString()} of ${matches.length.toLocaleString()} footprints`
+  buildingStatus.textContent = results.length
+    ? results.length + (results.length === 1 ? ' building' : ' buildings')
     : 'No matching buildings.';
 }
 
-for (const option of modeOptions) {
-  option.checked = option.value === mode;
-  option.addEventListener('change', () => {
-    mode = option.value === 'baseline' ? 'baseline' : 'overture';
-    campusMap?.setMode(mode);
-    updateSelectionHint();
-  });
+function changeMode(next: Mode) {
+  mode = next;
+  for (const option of modeOptions) option.checked = option.value === mode;
+  campusMap?.setMode(mode);
+  updateStatus();
 }
 
+for (const option of modeOptions) {
+  option.addEventListener('change', () => changeMode(option.value === 'baseline' ? 'baseline' : 'overture'));
+}
 reset.addEventListener('click', () => campusMap?.reset());
 topDown.addEventListener('click', () => campusMap?.setTopDown());
-search.addEventListener('input', () => {
-  visibleCount = PAGE_SIZE;
-  renderList();
-});
-showMore.addEventListener('click', () => {
-  const previousCount = visibleCount;
-  visibleCount += PAGE_SIZE;
-  renderList();
-  list.querySelectorAll('button')[previousCount]?.focus();
-});
+search.addEventListener('input', renderList);
 
-updateSelectionHint();
-void loadBuildings().then((data) => {
-  const collator = new Intl.Collator('en-US');
-  buildings = data.sort((a, b) => {
-    const aName = a.properties.name;
-    const bName = b.properties.name;
-    return Number(!aName) - Number(!bName) || collator.compare(aName ?? a.id, bName ?? b.id);
-  });
-  byId = new Map(buildings.map((building) => [building.id, building]));
-  campusMap?.setBuildings(buildings);
-  search.disabled = false;
-  renderList();
-}).catch((error: unknown) => {
-  console.warn('Local building data unavailable', error);
-  buildingStatus.textContent = 'Building data unavailable. Run the download and normalization commands to create the local extract.';
-});
+function pick(ids: string[]) {
+  if (!catalog || !verified) return;
+  const result = resolvePick(ids, catalog.owners);
+  if (result === 'ambiguous') {
+    pickMessage = 'Multiple buildings here. Choose one from the list.';
+    search.value = '';
+    renderList();
+    updateStatus();
+    return;
+  }
+  const building = result && catalog.byId.get(result);
+  if (building) selectBuilding(building, false);
+  else {
+    pickMessage = '';
+    updateStatus();
+  }
+}
 
-void createCampusMap(element('map'), (id) => {
-  const building = byId.get(id);
-  if (building) selectBuilding(building);
-}, (message) => {
-  statusMessage = message;
-  updateMapStatus();
-}).then((map) => {
+const mapReady = createCampusMap(element('map'), pick, available => {
+  for (const option of modeOptions) option.disabled = !available;
+  if (available && new URLSearchParams(location.search).get('mode') === 'baseline') changeMode('baseline');
+}, message => {
+  mapMessage = message;
+  updateStatus();
+}).then(map => {
   campusMap = map;
-  map.setBuildings(buildings);
   map.setMode(mode);
-  map.setSelection(selected);
-  reset.disabled = false;
-  topDown.disabled = false;
+  if (selected) map.setSelection(selected, true);
+  reset.disabled = topDown.disabled = false;
+  updateStatus();
 }).catch((error: unknown) => {
   console.warn('3D campus map unavailable', error);
-  statusMessage = '3D view unavailable. Search and select buildings in the list.';
-  updateMapStatus();
+  document.body.classList.add('list-only');
+  mapMessage = '3D view unavailable. Use the building list.';
+  updateStatus();
+});
+
+void loadSnapshot().then(snapshot => {
+  catalog = snapshot.catalog;
+  search.disabled = false;
+  renderList();
+  void snapshot.verified().then(async data => {
+    await mapReady;
+    campusMap?.setBuildings(data, true);
+    verified = true;
+    updateStatus();
+  }).catch((error: unknown) => {
+    console.warn('Verified geometry unavailable', error);
+    geometryMessage = 'Verified outlines unavailable. Choose a building from the list.';
+    updateStatus();
+  });
+  void snapshot.background().then(async data => {
+    await mapReady;
+    campusMap?.setBuildings(data, false);
+  }).catch((error: unknown) => {
+    console.warn('Background geometry unavailable', error);
+    backgroundMessage = 'Background outlines unavailable.';
+    updateStatus();
+  });
+}).catch((error: unknown) => {
+  console.warn('Invalid registry', error);
+  registryMessage = 'Building registry unavailable. Search and map selection are disabled.';
+  buildingStatus.textContent = registryMessage;
+  updateStatus();
 });

@@ -11,8 +11,9 @@
     "data:normalize": "sh scripts/python.sh scripts/normalize.py",
     "lint": "eslint src && sh scripts/python.sh -m ruff check scripts",
     "typecheck": "tsc --noEmit",
-    "test": "sh scripts/python.sh -m unittest discover -s scripts",
-    "build": "tsc --noEmit && vite build"
+    "test": "sh scripts/python.sh -m unittest discover -s scripts && node --experimental-strip-types --test tests/*.test.mjs",
+    "build": "tsc --noEmit && vite build",
+    "data:compile": "sh scripts/python.sh scripts/snapshot.py"
   },
   "dependencies": {
     "maplibre-gl": "6.23.1"
