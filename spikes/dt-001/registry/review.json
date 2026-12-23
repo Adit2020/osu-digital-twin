@@ -1,0 +1,431 @@
+{
+  "reviewer": "OpenAI Codex",
+  "date": "2026-12-23",
+  "referenceUse": "Reference only. Undated unless noted. Venue labels locate a building only.",
+  "references": {
+    "exterior": [
+      "Ohio State, Columbus campus map, Jan 9 2026, p. 1 (north up)",
+      "https://fits.osu.edu/sites/default/files/documents/osu-columbus-campus-map-jan26.pdf"
+    ],
+    "operations": [
+      "Ohio State Facilities Operations and Development, Operations Staff – Academic, building lists",
+      "https://fod.osu.edu/operations-staff-academic"
+    ],
+    "tour": [
+      "Ohio State Admissions, Self-guided Campus Tour, p. 2",
+      "https://campusvisit.osu.edu/media/kpwoxu0v/self-guided.pdf"
+    ],
+    "registrar": [
+      "Ohio State Registrar, Department Building Preference",
+      "https://registrar.osu.edu/staff-resources/class-catalog-and-space/department-building-preference/"
+    ],
+    "library": [
+      "Ohio State University Libraries, T-W Buildings, Thompson",
+      "https://library.osu.edu/osu-buckeye-stroll/t-w-buildings"
+    ],
+    "rec": [
+      "Ohio State Recreational Sports, RPAC facility",
+      "https://recsports.osu.edu/fms/facilities/rpac"
+    ],
+    "curl": [
+      "Ohio State Events and Conferences, Curl Viewpoint, second floor of Curl Hall",
+      "https://slec.osu.edu/explore-venues/north-district-event-spaces/curl-viewpoint"
+    ],
+    "hale": [
+      "Arts at Ohio State, Hale Center contact location",
+      "https://arts.osu.edu/hale-center/hale-center-hours-and-contact-information"
+    ],
+    "cultural": [
+      "Ohio State Undergraduate Education, reservation agreement §2, rooms in Hale Hall",
+      "https://www.ugeducation.osu.edu/university-life/hale-hall-reservation-system"
+    ],
+    "commons": [
+      "Ohio State University Libraries, Research Commons, third floor of 18th Avenue Library",
+      "https://library.osu.edu/researchcommons"
+    ],
+    "wex": [
+      "Wexner Center for the Arts, Mershon Auditorium and adjacent Wexner Center facilities",
+      "https://wexarts.org/plan-your-visit/mershon-facilities-rentals"
+    ],
+    "center": [
+      "Ohio State Mershon Center for International Security Studies, contact and location north of Oval",
+      "https://mershoncenter.osu.edu/contact"
+    ]
+  },
+  "source": {
+    "dataset": "Overture Maps Buildings",
+    "theme": "buildings",
+    "type": "building",
+    "release": "2026-12-16.0"
+  },
+  "buildings": [
+    {
+      "id": "osu-columbus:bldg:c7af1a68-d6cd-43ef-bde7-78570b0e06b8",
+      "name": "Ohio Union",
+      "identity": "tour",
+      "aliases": [],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:37583d9e-bdd3-4a09-8868-0ee453870c8d",
+      "name": "Thompson Library",
+      "identity": "operations",
+      "aliases": [
+        {
+          "name": "William Oxley Thompson Memorial Library",
+          "evidence": "library"
+        }
+      ],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:51c19b2e-666a-490d-b8d4-92e992f55461",
+      "name": "Ohio Stadium",
+      "identity": "operations",
+      "aliases": [],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:f13f7e58-437c-4613-88b5-90390512eb0c",
+      "name": "Recreation and Physical Activity Center",
+      "identity": "rec",
+      "aliases": [
+        {
+          "name": "RPAC",
+          "evidence": "rec"
+        }
+      ],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:e3dd4db4-9c72-45a4-a1dd-cd1c305e314d",
+      "name": "Kottman Hall",
+      "identity": "operations",
+      "aliases": [],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:d3222123-a547-4580-a747-b78b1a4b5247",
+      "name": "Dreese Laboratories",
+      "identity": "operations",
+      "aliases": [
+        {
+          "name": "Dreese Lab",
+          "evidence": "registrar"
+        }
+      ],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:ffa4b57c-f68a-4fa1-8762-47c675e971a8",
+      "name": "Baker Systems Engineering",
+      "identity": "operations",
+      "aliases": [
+        {
+          "name": "Baker Systems",
+          "evidence": "registrar"
+        }
+      ],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:2865038d-b0ae-4ec0-9268-dd9549faef12",
+      "name": "Scott Laboratory",
+      "identity": "operations",
+      "aliases": [
+        {
+          "name": "Scott Lab",
+          "evidence": "registrar"
+        }
+      ],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:cb9d2416-2daa-4a97-9ba5-7f68980a5f91",
+      "name": "Knowlton Hall",
+      "identity": "operations",
+      "aliases": [],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:6c163732-9f8b-45d2-a2a8-984141b70af3",
+      "name": "Gerlach Hall",
+      "identity": "operations",
+      "aliases": [],
+      "address": null,
+      "status": "active",
+      "decision": "approve"
+    },
+    {
+      "id": "osu-columbus:bldg:e7daeb2b-22ff-4c71-8610-9094aba9f25e",
+      "name": "Curl Hall",
+      "identity": "curl",
+      "aliases": [
+        {
+          "name": "Curl Viewpoint",
+          "evidence": "curl"
+        }
+      ],
+      "address": null,
+      "status": "active",
+      "decision": "promote"
+    },
+    {
+      "id": "osu-columbus:bldg:3ae62e4b-ba95-4826-93a3-6b02baaebe1c",
+      "name": "Hale Hall",
+      "identity": "hale",
+      "aliases": [
+        {
+          "name": "Hale Center",
+          "evidence": "hale"
+        },
+        {
+          "name": "Frank W. Hale Black Cultural Center",
+          "evidence": "cultural"
+        }
+      ],
+      "address": null,
+      "status": "active",
+      "decision": "promote"
+    },
+    {
+      "id": "osu-columbus:bldg:1860c9c7-d99e-4e7e-9337-3ccf7cbfd180",
+      "name": "18th Avenue Library",
+      "identity": "commons",
+      "aliases": [
+        {
+          "name": "Research Commons",
+          "evidence": "commons"
+        }
+      ],
+      "address": null,
+      "status": "active",
+      "decision": "promote"
+    },
+    {
+      "id": "osu-columbus:bldg:e1dc1597-1c4a-4820-bc6a-4f197ab159fa",
+      "name": "Mershon Auditorium",
+      "identity": "wex",
+      "aliases": [],
+      "address": null,
+      "status": "active",
+      "decision": "promote"
+    }
+  ],
+  "links": [
+    {
+      "canonicalId": "osu-columbus:bldg:c7af1a68-d6cd-43ef-bde7-78570b0e06b8",
+      "upstreamId": "385b29b0-f216-4025-aa0b-6d065d27ecbb",
+      "version": 4,
+      "role": "primary",
+      "anchor": [
+        -83.00854715177596,
+        39.997664549999996
+      ],
+      "exterior": "exterior",
+      "boundary": "South of both Union garages between College and High. West and south recesses distinguish the main block.",
+      "heightKind": "source",
+      "rationale": "Microsoft height applies to the full outline and is consistent in scale with three floors."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:37583d9e-bdd3-4a09-8868-0ee453870c8d",
+      "upstreamId": "10e605e0-bbb0-48c2-9296-96cb881db0fc",
+      "version": 2,
+      "role": "primary",
+      "anchor": [
+        -83.01490429324548,
+        39.999263
+      ],
+      "exterior": "exterior",
+      "boundary": "West end of the Oval, rectangular main block with rounded west projection.",
+      "heightKind": "source",
+      "rationale": "Microsoft height is attached to the parent outline. Use as a single mass only. The tower and lower wings differ in height and are unresolved."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:51c19b2e-666a-490d-b8d4-92e992f55461",
+      "upstreamId": "00a2dc43-e035-4bdd-9f60-8d17bf500a44",
+      "version": 4,
+      "role": "primary",
+      "anchor": [
+        -83.01890373624695,
+        40.00164575
+      ],
+      "exterior": "exterior",
+      "boundary": "East riverbank horseshoe with separate-looking south stand joined in the source. Field hole excluded, anchor on east stands. Upstream name absent.",
+      "heightKind": "display_only",
+      "rationale": "No supplied height or floors. Use 7 m for display only."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:f13f7e58-437c-4613-88b5-90390512eb0c",
+      "upstreamId": "d5f90dd4-5f29-4d0e-988e-771665781d37",
+      "version": 1,
+      "role": "primary",
+      "anchor": [
+        -83.01844110271499,
+        39.999643750000004
+      ],
+      "exterior": "exterior",
+      "boundary": "Wedge with slanted north edge southeast of stadium. East edge stops before PAES and south edge above McCorkle. Exclude both and small intervening outlines.",
+      "heightKind": "display_only",
+      "rationale": "No supplied height or floors. Use 7 m for display only."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:e3dd4db4-9c72-45a4-a1dd-cd1c305e314d",
+      "upstreamId": "aaf532ee-1583-4026-afa2-c17714f9b732",
+      "version": 2,
+      "role": "primary",
+      "anchor": [
+        -83.0268813191574,
+        40.002560349999996
+      ],
+      "exterior": "exterior",
+      "boundary": "West of Coffey Road opposite fields. Broad north block with narrow southern extension east of Howlett. Retain the connected outline.",
+      "heightKind": "source",
+      "rationale": "Microsoft height covers the single connected outline. Southern extension height unresolved."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:d3222123-a547-4580-a747-b78b1a4b5247",
+      "upstreamId": "802a52a0-ac68-4322-92fa-c8bc8033c8c4",
+      "version": 1,
+      "role": "primary",
+      "anchor": [
+        -83.01584742333948,
+        40.0021646
+      ],
+      "exterior": "exterior",
+      "boundary": "Stepped block below Northwest Garage west of Neil, with connected southwest section. Baker Systems to south and Central Service to west have separate outlines.",
+      "heightKind": "source",
+      "rationale": "OpenStreetMap height is consistent with eight floors. Wing differences unresolved."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:ffa4b57c-f68a-4fa1-8762-47c675e971a8",
+      "upstreamId": "bc451a6b-f9a2-40ff-9974-f5c11918e18d",
+      "version": 1,
+      "role": "primary",
+      "anchor": [
+        -83.01593149677532,
+        40.00169085
+      ],
+      "exterior": "exterior",
+      "boundary": "Narrow north-south bar on west side of Neil, south of Dreese and east of Central Service.",
+      "heightKind": "source",
+      "rationale": "OpenStreetMap height is consistent with four floors."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:2865038d-b0ae-4ec0-9268-dd9549faef12",
+      "upstreamId": "95b5f4d9-cd54-446d-ac54-27dae5b314c1",
+      "version": 3,
+      "role": "primary",
+      "anchor": [
+        -83.0144273053655,
+        40.00231095
+      ],
+      "exterior": "exterior",
+      "boundary": "Between 18th and 19th west of Magruder. Preserve the courtyard and twin southern arms.",
+      "heightKind": "source",
+      "rationale": "OpenStreetMap height is consistent with four floors across the courtyard block."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:cb9d2416-2daa-4a97-9ba5-7f68980a5f91",
+      "upstreamId": "772e2293-2f15-4404-9e97-d61ec9863c5a",
+      "version": 3,
+      "role": "primary",
+      "anchor": [
+        -83.01659039055485,
+        40.0035981
+      ],
+      "exterior": "exterior",
+      "boundary": "Tapered west end and south notch between Woodruff and Ives west of Hitchcock.",
+      "heightKind": "source",
+      "rationale": "Microsoft height applies to the parent outline. Use for coarse massing only. Stepped roof and individual part heights remain unresolved."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:6c163732-9f8b-45d2-a2a8-984141b70af3",
+      "upstreamId": "d59be719-e6ed-4c35-9466-1076b1f8f1c6",
+      "version": 2,
+      "role": "primary",
+      "anchor": [
+        -83.01481658063054,
+        40.00487455
+      ],
+      "exterior": "exterior",
+      "boundary": "North bar of Fisher Quad with short return south on east end, distinct from Schoenbaum.",
+      "heightKind": "source",
+      "rationale": "Microsoft height belongs to the L-shaped outline. No separate wing values."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:e7daeb2b-22ff-4c71-8610-9094aba9f25e",
+      "upstreamId": "75a46f88-749f-402e-ab81-d9f03455a9b6",
+      "version": 3,
+      "role": "primary",
+      "anchor": [
+        -83.01095839914848,
+        40.004279100000005
+      ],
+      "exterior": "exterior",
+      "boundary": "Compact standalone block south of Barrett and east of Haverfield above Woodruff. Excludes adjacent recreation court and district halls.",
+      "heightKind": "source",
+      "rationale": "Keep Microsoft outline value despite low height for two floors. Floor-to-floor spacing is unverified."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:3ae62e4b-ba95-4826-93a3-6b02baaebe1c",
+      "upstreamId": "a2feff4f-21f7-4354-9f08-976e8b93d67b",
+      "version": 5,
+      "role": "primary",
+      "anchor": [
+        -83.01177286472162,
+        39.9970359
+      ],
+      "exterior": "exterior",
+      "boundary": "Stepped east-west block just north of 12th between Kuhn and the Union lawn, north of Baker Hall.",
+      "heightKind": "source",
+      "rationale": "OpenStreetMap height applies to this single connected block."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:1860c9c7-d99e-4e7e-9337-3ccf7cbfd180",
+      "upstreamId": "ae0d1244-1769-4f8c-962e-d8ba3ea1770b",
+      "version": 3,
+      "role": "primary",
+      "anchor": [
+        -83.01333255815044,
+        40.00159875
+      ],
+      "exterior": "exterior",
+      "boundary": "Detached rectangle immediately south of 18th opposite Smith Lab and northwest of Denney.",
+      "heightKind": "source",
+      "rationale": "OpenStreetMap height plausible for five floors. Retain supplied value."
+    },
+    {
+      "canonicalId": "osu-columbus:bldg:e1dc1597-1c4a-4820-bc6a-4f197ab159fa",
+      "upstreamId": "19d6c025-b255-48a5-b355-b469a3e7bf73",
+      "version": 2,
+      "role": "primary",
+      "anchor": [
+        -83.00896299605577,
+        40.000515199999995
+      ],
+      "exterior": "exterior",
+      "boundary": "Broad block with east projection facing High south of Arts District. The narrow Wexner Center strip to west is separately drawn. Exclude that building and the distinct Mershon Center north of Oval (center reference).",
+      "heightKind": "display_only",
+      "rationale": "No supplied height or floors. Use 7 m for display only."
+    }
+  ]
+}
