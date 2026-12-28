@@ -1,28 +1,22 @@
 # Status and handoff
-Last updated: 2026-12-22
-Current phase: Phase 0 complete. Phase 1 awaits approval.
-Completed task: [DT-001](tasks/DT-001.md)
 
-## Verified
-- Local Git baseline `da4747d` on `main`. Spike branch `dt-001-campus-feasibility` adds a [standalone app and replay commands](../spikes/dt-001/README.md), geodata tools, and fixture tests. Root ignore rules protect raw and generated data, dependencies, and verification artifacts.
-- Overture `2026-12-16.0` yielded 10,290 raw features and 2,569 drawable footprints in the focus area. Supplied heights 88.52%, floor counts 18.02%, and names 13.51%. Repeat normalization produced the same SHA-256. See the task for bounds, licenses, and checksums.
-- `npm ci`, lint, typecheck, seven unit tests, and production build passed. Chrome desktop and mobile emulation passed. Matched 10 visual landmarks and verified all ten GERS picks, shared-camera screenshots in both modes, keyboard selection, and local fallback with OpenFreeMap or WebGL unavailable.
-- Prototype URL [http://127.0.0.1:4173/](http://127.0.0.1:4173/). The implementation used free public sources. No production access or changes, deployment, or remote push took place.
+**2026-12-23 UTC.** DT-001 is complete. The owner approved [DT-002](tasks/DT-002.md) and the local [ADR-002](decisions/ADR-002.md) scope as a single implementation milestone. DT-002 passed local acceptance on `codex/dt-002-campus-building-registry` at `384dcfa` from `1d759d9`. The scope and workflow update passed `git diff --check`, local link validation and the DT-001 preservation check.
 
-## Open decisions
-- MapLibre is sufficient for the exterior footprint spike. Reviewed names and stronger landmark height provenance are needed for a building registry. Ohio Stadium is unnamed in the extract. It and RPAC use display-only heights.
-- OpenFreeMap basemap warnings and Vite bundle-size advisory are recorded in DT-001. Real handset and screen-reader checks remain open. Confirm redistribution obligations before publishing a derivative dataset.
-- Rights to official OSU GIS remain unconfirmed. Only the public campus map was referenced visually.
-- What event location strings/fields really exist, and which venues are outside campus?
-- Integration location and schema after read-only repo review.
+## DT-003 local handoff
 
-## Next task
-Review [ADR-001](decisions/ADR-001.md) and approve Phase 1 if the spike meets the goal. The proposed next task is a reviewed building registry with independent canonical IDs, a GERS crosswalk, evidence-backed names and aliases for the sampled venues, and validation on physical mobile hardware. Event integration remains a later phase.
+The pure [event location resolver](tasks/DT-003.md) is implemented locally on `codex/dt-003-event-location-resolver` from `384dcfa` against a provisional fixture contract. The implementation session reported passing lint, typecheck, 31 tests including 14 synthetic event fixtures, and the production build. It also reported that all 23 reviewed labels resolved to their expected IDs in the pinned registry.
 
-## Handoff entry template
-Date / task / branch / commit:
-Changed files:
-Checks and actual results:
-Decisions and reasons:
-Blockers / unknowns:
-Next task + acceptance criteria:
+On 2026-12-26 UTC, the authorized source review confirmed nullable free-text locations and the server-side discovery interface in the Club Events checkout. Recommend a fixture-backed map event list locally, followed by an eventual same-site `/map` route. Real-event precision, coverage and deployed behavior remain unverified. [Source review](tasks/DT-003.md#osu-club-events-access) · [Integration options](tasks/DT-003.md#integration-options)
+
+## DT-002 local handoff
+
+[DT-002 results and captures](tasks/DT-002.md#implementation-evidence) · [Replay and rollback](../spikes/dt-001/README.md) · [Local preview](http://127.0.0.1:4174/)
+
+All ten required buildings and four promoted additions passed map-to-list checks. The reproducible snapshot has 14 verified and 2,555 background outlines with no omissions. Lint, typecheck, 17 tests, production build and Chrome desktop, touch emulation and fallback checks passed. Additional spend was $0.
+
+Architecture review independently reproduced the checks and offline snapshot and cross-checked the saved browser evidence. DT-002 is accepted for local use. The Vite size warning, optional basemap warnings, physical handset and screen-reader checks remain open for production readiness. [Acceptance evidence](tasks/DT-002.md#architecture-acceptance)
+
+## Baseline evidence
+
+- DT-001 verified selectable Overture exterior geometry and ten recognizable campus landmarks. The pinned extract has 10,290 raw and 2,569 drawable features. The raw, sidecar and normalized hashes were rechecked, and offline replay reproduced the normalized GeoJSON and coverage. [DT-001 evidence](tasks/DT-001.md#evidence-log) · [Architecture review evidence](reviews/DT-002-architecture-review.md#evidence-checked)
+- DT-001 lint, typecheck, seven tests and production build passed. Prior Chrome desktop and phone-emulation runs demonstrated source selection and map fallbacks. The bundle-size advisory, physical handset and screen-reader checks remain open. [DT-001 verification](tasks/DT-001.md#automated-and-browser-verification)

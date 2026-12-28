@@ -1,5 +1,5 @@
 # Research and data sources
-Research reviewed 2026-12-22. Documentation was reviewed; no campus dataset has been downloaded or benchmarked. Verify exact versions, availability and rights in DT-001.
+Initial research reviewed 2026-12-22. [DT-001](tasks/DT-001.md#evidence-log) records the pinned Overture download, coverage, source rights and desktop and mobile-emulation comparison. These references inform later work on visual fidelity, subject to separate source and license verification.
 
 ## Rendering
 - [MapLibre 3D buildings example](https://maplibre.org/maplibre-gl-js/docs/examples/display-buildings-in-3d/) demonstrates native extrusion from OpenFreeMap data.
@@ -15,12 +15,9 @@ Research reviewed 2026-12-22. Documentation was reviewed; no campus dataset has 
 4. [OpenStreetMap tile policy](https://operations.osmfoundation.org/policies/tiles/): open data ≠ unrestricted public tile infrastructure. Avoid scraping tiles; use OpenFreeMap or a properly hosted extract.
 5. [USGS 3DEP data](https://www.usgs.gov/3dep-product-news), [National Map download](https://www.usgs.gov/the-national-map-data-delivery/gis-data-download). Free elevation/LiDAR; exact local coverage/classification/date remains to be inspected. Avoid requester-pays AWS methods.
 
-## Download experiment (not yet run)
-Install Overture Python client in a local venv, then:
-```sh
-overturemaps download --bbox=-83.035,39.990,-82.995,40.025 -f geojson --type=building -o campus-buildings.geojson
-```
-This is a deliberately rough candidate extent including more than central campus; verify/crop. Check tool help/version, source licensing and data release. Do not assume height coverage. Record counts/height completeness, name completeness, source, checksum, bytes, and ambiguous duplicates. Never issue large repetitive queries.
+## Campus data evidence
+
+Use the [DT-001 acquisition record](tasks/DT-001.md#source-and-coverage) for the exact release, tool version, bounds, checksums, attribution and observed coverage. Keep future acquisition experiments bounded. Physical handset performance, rights to republish derived data, and sources for higher-fidelity landmarks remain open.
 
 ## Cost
 - [Obsidian license](https://obsidian.md/license) permits free local use; [storage](https://obsidian.md/help/data-storage) is local Markdown; optional Sync/Publish unnecessary.

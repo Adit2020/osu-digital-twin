@@ -1,5 +1,5 @@
 # OSU Digital Twin
-> Student-facing campus activity explorer — independent portfolio project, not an official OSU service.
+> Independent project to build a production-quality 3D Ohio State campus explorer integrated with OSU Club Events and develop senior-level AI-assisted engineering practices along the way.
 
 ## Start
 - [Product scope](Product.md)
@@ -8,10 +8,13 @@
 - [Roadmap](Roadmap.md)
 - [Current status / handoff](Status.md)
 - [ADR-001: rendering and data](decisions/ADR-001.md)
-- [Active task: DT-001 technical spike](tasks/DT-001.md)
+- [Accepted task: DT-001 technical spike](tasks/DT-001.md)
+- [Completed task: DT-002 canonical buildings in the interactive map](tasks/DT-002.md)
+- [ADR-002: campus identity and reviewed source links](decisions/ADR-002.md)
+- [DT-002 architecture review](reviews/DT-002-architecture-review.md)
 - [Working with Codex](Workflow.md)
 
 ## Current objective
-Demonstrate that we can show a recognizable, freely sourced 3D Columbus campus and select buildings with stable IDs before investing in data integration.
+DT-002 passed local acceptance. DT-003 has a fixture-backed event-to-building resolver and a read-only review of the owner-identified Club Events source. The next recommended step is a local map event list using that verified source shape. [Current handoff](Status.md)
 
 The repository is the source of truth. Obsidian is a view of these same Markdown files. Do not create a separate copy of the technical notes.

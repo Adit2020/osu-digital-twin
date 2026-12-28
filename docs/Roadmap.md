@@ -4,10 +4,10 @@ Estimates are rough focused sessions, not guarantees. Each phase must have evide
 | Phase | Outcome | Gate |
 | --- | --- | --- |
 | 0 | DT-001 feasibility spike | Map renders, 10 landmark checks, source report, cost/rights known |
-| 1 | Normalized building registry and map UX | Deterministic import, stable IDs, consistent search/selection, provenance |
-| 2 | Event adapter and resolver | Inspect existing repo read-only; labeled sample and measured precision/coverage; unmatched stays unresolved |
-| 3 | Actual event map | Date/club filters; event-to-building fly-to; building detail/list; snapshot timestamp |
-| 4 | Production-quality demo | Mobile/accessibility, test suite/CI, performance measured, data license checked, preview deployment only with approval |
-| 5 | Visual improvements | Add proven need for detailed landmark models, better heights, routing or temporal features one at a time |
+| 1 | Reviewed priority buildings selectable in the existing interactive map | Deliver approved [DT-002](tasks/DT-002.md) as one milestone. Verify the pin, reviewed assignments, canonical map and list behavior, and fallbacks in the local production build. |
+| 2 | Event adapter and resolver | Use fixtures for local resolver work. Verify the adapter contract only against the owner-identified and authorized source. Measure precision and coverage on an authorized labeled sample. |
+| 3 | Campus explorer integrated with OSU Club Events | Verify date and club filters, event-to-building fly-to, building details and list, and snapshot timestamp through the approved integration. |
+| 4 | Production readiness | Verify physical handset and screen-reader use, automated checks in CI, agreed performance budgets, fallback behavior and publication rights. Preview deployment requires approval. |
+| 5 | Polished, immersive 3D campus experience | Compare representative landmark views and interactions against the baseline. Review recognizable forms, coherent styling and camera behavior. Add detail selectively using documented, appropriately licensed sources, then recheck accessibility and performance before any approved release. |
 
 Do not begin a broad refactor, indoor navigation, photogrammetry or realtime infrastructure just because it sounds impressive.

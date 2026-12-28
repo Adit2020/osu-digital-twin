@@ -1,4 +1,10 @@
 # Product scope — proposal
+## Product vision
+
+Build a polished, immersive, production-quality 3D explorer of Ohio State’s Columbus campus integrated with the existing OSU Club Events platform. Students should recognize campus landmarks, orient themselves as they move through the map, and discover where events are happening. OSU Club Events remains the source of event information. The explorer adds campus context and links back to event details.
+
+[DT-001](tasks/DT-001.md) is a feasibility prototype. The MVP establishes reliable building selection and event discovery. The [roadmap](Roadmap.md) carries higher visual fidelity and production readiness through separate acceptance gates. Keep additional spending at $0 and prefer free, open-source technology with appropriately licensed data and assets.
+
 ## Problem
 Students want to see what events are happening near them/on campus and understand the venues without manually looking up every building.
 
@@ -15,8 +21,10 @@ Students want to see what events are happening near them/on campus and understan
 First-person game, photorealism, indoor floor plans, room coordinates, navigation, occupancy, new scraping or LLM API calls, paid mapping APIs, user authentication.
 
 ## Launch checks (proposed, set after spike)
+
 - Test intended campus extent, 10 well-known buildings, building selection and event-to-building navigation.
 - Hand-label a varied sample of at least 30 real event-location strings and report precision and coverage separately. Prevent false matches by design.
 - Demonstrate empty, ambiguous, outdoor, online and off-campus states.
-- Benchmark on the developer laptop and one mobile viewport; record browser, device and actual metrics.
-- Confirm zero paid dependencies, proper attributions, usable fallback UI, and no production writes.
+- Review saved views of representative landmarks for recognizability, visual consistency and orientation. Verify camera controls and building selection in the integrated experience.
+- Set performance budgets before release review. Measure load and map interaction on the developer laptop and a physical handset, and verify the list with a keyboard and screen reader. Record devices, browsers and actual results.
+- Confirm $0 additional spending, proper attribution, usable fallback UI and read-only production event access.
