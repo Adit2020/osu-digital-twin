@@ -10,11 +10,12 @@
 - [ADR-001: rendering and data](decisions/ADR-001.md)
 - [Accepted task: DT-001 technical spike](tasks/DT-001.md)
 - [Completed task: DT-002 canonical buildings in the interactive map](tasks/DT-002.md)
+- [Completed local demo: DT-004 map-first campus discovery](tasks/DT-004.md)
 - [ADR-002: campus identity and reviewed source links](decisions/ADR-002.md)
 - [DT-002 architecture review](reviews/DT-002-architecture-review.md)
 - [Working with Codex](Workflow.md)
 
 ## Current objective
-DT-002 passed local acceptance. DT-003 has a fixture-backed event-to-building resolver and a read-only review of the owner-identified Club Events source. The next recommended step is a local map event list using that verified source shape. [Current handoff](Status.md)
+The integrated fixture map opens on the Oval's lawns and paths. Thompson Library has a detailed 3D exterior and a closer entrance view. Next, add the same level of care to Ohio Union, where a visitor can also discover and open fixture events. [Current handoff](Status.md#thompson-library-exterior)
 
 The repository is the source of truth. Obsidian is a view of these same Markdown files. Do not create a separate copy of the technical notes.

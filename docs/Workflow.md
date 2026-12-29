@@ -17,6 +17,8 @@ Obsidian opens `docs/` as the persistent knowledge base. Git is the source of tr
 
 To resume, read AGENTS.md, Home, Status and the active task and ADR. Inspect the branch, working tree and current evidence, then continue the authorized milestone. Keep vault UI state and secrets out of Git.
 
+The primary architecture conversation reviews both local checkouts for work that crosses the project boundary. In this workspace, `/Users/adityabhosale/Desktop/osu_event` is the authorized read-only source for the integrated app, and the Digital Twin checkout holds the registry pipeline and Obsidian notes. Check the relevant branch, revision and working tree before making cross-project recommendations. Separate conversations can share files on disk, but their private chat progress and any inaccessible worktrees or services need an explicit handoff. State any visibility gap as soon as it affects a status claim or decision. Use the branch or worktree path, revision and test evidence to verify the handoff directly where possible.
+
 ## Develop engineering judgment
 
 Discuss consequential trade-offs, challenge assumptions with repository or data evidence, and review a meaningful failure case alongside the happy path. In a review, distinguish independently verified results, reported results and pending checks.

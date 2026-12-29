@@ -15,6 +15,18 @@ npm run preview -- --port 4174
 
 Open [the local production preview](http://127.0.0.1:4174/). Stop an existing preview first if reusing the port. For edits, use `npm run dev -- --port 4174`. The optional OpenFreeMap context and comparison need internet access. Offline, the plain map shows local outlines. Choose a teal building or search by name or venue alias and tab to a result. Red marks all selected parts. OpenFreeMap compares tile-derived buildings at the same camera. Switch back to Overture to pick local buildings.
 
+## Local Club Events pilot
+
+Run from `spikes/dt-001` with the owner-authorized SQLite file and the compiled building registry. The export includes today and the following 27 days in Eastern Time, including events already underway by calendar date. It records the UTC export time and keeps the original schedule fields and location text.
+
+```sh
+python3 scripts/export_events.py /Users/adityabhosale/Desktop/osu_event/osu_events.db
+OSU_EVENT_PILOT=1 npm run build
+OSU_EVENT_PILOT=1 npm run preview -- --port 4195
+```
+
+Set `OSU_EVENT_ORIGIN` to the owner-provided public homepage origin before building to enable links to `/events/<encoded id>`. The pilot snapshot and build live in ignored `data/local/` paths for local use. The standard build continues to serve the fictional DT-004 fixtures from `dist/`. [Pilot results](../../docs/Status.md#club-events-local-pilot)
+
 ## Inputs and archive
 
 Keep the original ignored `data/raw/campus-buildings.geojson` and `.geojson.state` together on the project machine. The [DT-002 pin](../../docs/tasks/DT-002.md#offline-replay-and-rollback) includes the exact acquisition metadata. Preserve the sidecar bytes even when moving directories. Never substitute a fresh download. The original [DT-001 acquisition and normalization](../../docs/tasks/DT-001.md#source-and-coverage) remain available at `1d759d9`.

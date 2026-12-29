@@ -16,6 +16,7 @@ const registry = validateRegistry({
       { name: 'Student Union', evidence: 'Fixture' },
       { name: 'Annex', evidence: 'Fixture collision' },
       { name: 'Arts & Events', evidence: 'Fixture collision' },
+      { name: 'Ohio Union, Performance Hall', evidence: 'Fixture' },
     ] },
     { ...unavailable, id: annex, name: 'Annex', aliases: [
       { name: 'Arts and Events', evidence: 'Fixture collision' },
@@ -24,6 +25,7 @@ const registry = validateRegistry({
   ],
   aliasIndex: {
     'ohio union': [union],
+    'ohio union performance hall': [union],
     'student union': [union],
     annex: [union, annex],
     'arts and events': [union, annex],
@@ -33,6 +35,14 @@ const registry = validateRegistry({
 const cases = [
   { label: 'exact canonical name', rawLocation: 'Ohio Union', status: 'matched', buildingId: union },
   { label: 'normalized exact alias', rawLocation: '  STUDENT   Union! ', status: 'matched', buildingId: union },
+  { label: 'qualified Performance Hall alias', rawLocation: 'Ohio Union, Performance Hall',
+    status: 'matched', buildingId: union },
+  { label: 'qualified Performance Hall without punctuation', rawLocation: 'Ohio Union Performance Hall',
+    status: 'matched', buildingId: union },
+  { label: 'bare Performance Hall', rawLocation: 'Performance Hall', status: 'unmatched' },
+  { label: 'Performance Hall with an appended address',
+    rawLocation: 'Ohio Union, Performance Hall, 1739 N. High Street', status: 'unmatched' },
+  { label: 'Ohio Union with an appended address', rawLocation: 'Ohio Union, 1739 N. High Street', status: 'unmatched' },
   { label: 'canonical name and alias collision', rawLocation: 'Annex', status: 'ambiguous' },
   { label: 'normalized alias collision across two buildings', rawLocation: 'Arts & Events', status: 'ambiguous' },
   { label: 'unknown venue', rawLocation: 'Example Community Center', status: 'unmatched' },

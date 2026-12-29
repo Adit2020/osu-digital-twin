@@ -27,6 +27,10 @@
       "Ohio State Recreational Sports, RPAC facility",
       "https://recsports.osu.edu/fms/facilities/rpac"
     ],
+    "union-performance-hall": [
+      "Ohio State Knowlton School, LABash Keynote and Baumer Lecture Series, March 12, 2026, location",
+      "https://knowlton.osu.edu/events/2026/03/labash-keynote-and-baumer-lecture-series-julia-watson"
+    ],
     "curl": [
       "Ohio State Events and Conferences, Curl Viewpoint, second floor of Curl Hall",
       "https://slec.osu.edu/explore-venues/north-district-event-spaces/curl-viewpoint"
@@ -63,7 +67,12 @@
       "id": "osu-columbus:bldg:c7af1a68-d6cd-43ef-bde7-78570b0e06b8",
       "name": "Ohio Union",
       "identity": "tour",
-      "aliases": [],
+      "aliases": [
+        {
+          "name": "Ohio Union, Performance Hall",
+          "evidence": "union-performance-hall"
+        }
+      ],
       "address": null,
       "status": "active",
       "decision": "approve"

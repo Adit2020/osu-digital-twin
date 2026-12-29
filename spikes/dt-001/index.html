@@ -13,6 +13,58 @@
         <p class="location">Columbus, Ohio</p>
         <h1>Ohio State Campus Explorer</h1>
       </div>
+      <div class="panel-actions" role="group" aria-label="Discovery panel">
+        <button id="show-buildings" type="button" aria-controls="buildings" aria-pressed="true">Buildings</button>
+        <button id="show-events" type="button" aria-controls="events" aria-pressed="false">Events</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="map-panel" aria-label="Campus map">
+        <div id="map" aria-label="Interactive Columbus campus map"></div>
+        <div id="map-actions" class="map-actions">
+          <button id="reset" type="button" disabled>Back to the Oval</button>
+          <button id="top-down" type="button" disabled>Top-down</button>
+        </div>
+        <div id="map-key" class="map-key" hidden>
+          <p id="mapped-event-count" role="status"></p>
+          <button id="show-mapped-events" type="button" aria-controls="map" hidden>Show events on map</button>
+          <p id="no-mapped-events" hidden>No events match a reviewed location. Browse the Events list.</p>
+        </div>
+        <p id="map-status" class="map-status" role="status">Loading campus map…</p>
+      </section>
+      <aside id="sidebar" class="sidebar" aria-label="Building and event information">
+        <section class="details" aria-labelledby="selection-title">
+          <div class="selection-summary" role="status" aria-atomic="true">
+            <h2 id="selection-title" tabindex="-1">Explore campus</h2>
+            <p id="selection-hint">Choose a building or browse demo events.</p>
+          </div>
+          <button id="clear-selection" type="button" hidden>Clear selection</button>
+        </section>
+        <div class="panel-content" id="panel-content">
+          <section class="buildings" id="buildings" aria-labelledby="buildings-title">
+            <h2 id="buildings-title">Buildings</h2>
+            <label for="search">Find by name or alias</label>
+            <input id="search" type="search" placeholder="Search buildings" disabled />
+            <p id="building-status" class="muted" role="status">Loading building list…</p>
+            <ul id="building-list"></ul>
+          </section>
+          <section class="events" id="events" aria-labelledby="events-title" hidden>
+            <div class="events-heading">
+              <h2 id="events-title" tabindex="-1">Demo events</h2>
+              <button id="all-events" type="button" hidden>Show all events</button>
+            </div>
+            <p id="event-source" class="muted">Fictional events for this demo. Times shown in Eastern Time.</p>
+            <p id="event-empty" hidden>No demo events at this building.</p>
+            <ul id="event-list"></ul>
+            <details id="building-details" hidden>
+              <summary>Building and data details</summary>
+              <dl id="selection-fields"></dl>
+            </details>
+          </section>
+        </div>
+      </aside>
+    </main>
+    <footer>
       <fieldset class="mode-control">
         <legend>Building data</legend>
         <div class="mode-options">
@@ -20,33 +72,6 @@
           <label><input type="radio" name="mode" disabled value="baseline" />OpenFreeMap</label>
         </div>
       </fieldset>
-    </header>
-    <main class="workspace">
-      <section class="map-panel" aria-label="Campus map">
-        <div id="map" aria-label="Interactive Columbus campus map"></div>
-        <div class="map-actions">
-          <button id="reset" type="button" disabled>Reset view</button>
-          <button id="top-down" type="button" disabled>Top-down</button>
-        </div>
-        <p id="map-status" class="map-status" role="status">Loading campus map…</p>
-      </section>
-      <aside id="sidebar" class="sidebar" aria-label="Building information">
-        <section class="details" aria-labelledby="selection-title" aria-live="polite" aria-atomic="true">
-          <p class="section-label">Selected building</p>
-          <h2 id="selection-title">Select a building</h2>
-          <p id="selection-hint">Choose a footprint on the map or use the building list.</p>
-          <dl id="selection-fields" hidden></dl>
-        </section>
-        <section class="buildings" aria-labelledby="buildings-title">
-          <h2 id="buildings-title">Buildings</h2>
-          <label for="search">Find by name or alias</label>
-          <input id="search" type="search" placeholder="Search buildings" disabled />
-          <p id="building-status" class="muted" role="status">Loading building list…</p>
-          <ul id="building-list"></ul>
-        </section>
-      </aside>
-    </main>
-    <footer>
       <p>Independent campus prototype. Heights may be approximate.</p>
       <p>
         Basemap <a href="https://openfreemap.org/">OpenFreeMap</a>,

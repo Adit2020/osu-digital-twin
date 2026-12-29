@@ -1,6 +1,6 @@
 # Architecture — proposal
 ## Design
-DT-001 established the feasibility of the local interactive map. DT-002 extends that viewer on a separate Git branch. The [authorized OSU Club Events source review](tasks/DT-003.md#osu-club-events-access) confirmed an existing server-side event reader. The preferred eventual integration is a `/map` route in that application, using a small event projection and its existing detail links. This is a recommendation pending integration authorization. Event ingestion and storage stay in the existing platform.
+DT-001 established the feasibility of the local interactive map. DT-002 extended that viewer with a reviewed building registry. The [local Club Events integration](Status.md#club-events-map-route) uses a fixture-only `/map` route, a small projection from the existing server-side event reader and the existing event detail routes. It consumes the Digital Twin's pinned registry and geometry from a local snapshot directory. Event ingestion and storage stay in Club Events. Live integration and deployment require separate authorization.
 
 Keep the registry and event resolver independent of rendering so the campus view can gain better landmark geometry, styling and camera interactions while preserving building references and the accessible list. Evaluate visual improvements against the [product launch checks](Product.md#launch-checks-proposed-set-after-spike) and $0 spending constraint.
 
@@ -20,6 +20,7 @@ flowchart TD
 ## Boundaries
 - Validate whole WGS84 GeoJSON Polygon and MultiPolygon features in longitude, latitude order. Preserve holes, source metadata and the distinction between roofprint and ground footprint. Assign canonical IDs through reviewed links.
 - Use MapLibre fill-extrusion and a keyed selection layer for the current approach. Keep camera state and map interaction in the renderer. Prevent overlapping default/custom building layers. Load the map client-side if the integration uses a server-rendered website.
+- Treat illustrative exterior detail as a rendering layer associated with a reviewed building ID. Keep the reviewed footprint, height provenance and event anchor in the registry snapshot. Replace the corresponding extrusion only after the detail loads and preserve canonical picking and the extrusion fallback. [Thompson proof](Status.md#thompson-library-exterior)
 - Keep the future location resolver pure and deterministic. Normalize strings, match reviewed names, aliases and addresses, extract room text only if supported, refuse ambiguous matches and audit results.
 - The future events adapter uses the verified Club Events source shape with event ID, title, organization, calendar dates, nullable times, nullable location text and the event detail path. Preserve the application's New York calendar semantics. Use fixtures for local work and keep production reads separately authorized.
 - Share canonical selection between map and keyboard-accessible list. Handle loading, errors and empty results in HTML.

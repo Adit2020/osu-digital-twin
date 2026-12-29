@@ -3,6 +3,8 @@
 
 Build a polished, immersive, production-quality 3D explorer of Ohio State’s Columbus campus integrated with the existing OSU Club Events platform. Students should recognize campus landmarks, orient themselves as they move through the map, and discover where events are happening. OSU Club Events remains the source of event information. The explorer adds campus context and links back to event details.
 
+The map is a destination people can open directly. Start with a recognizable campus view, let students explore buildings, and surface events where they happen. The event list also provides a way to find a building and a place to keep events with unresolved locations visible. [First map-first milestone](tasks/DT-004.md)
+
 [DT-001](tasks/DT-001.md) is a feasibility prototype. The MVP establishes reliable building selection and event discovery. The [roadmap](Roadmap.md) carries higher visual fidelity and production readiness through separate acceptance gates. Keep additional spending at $0 and prefer free, open-source technology with appropriately licensed data and assets.
 
 ## Problem
