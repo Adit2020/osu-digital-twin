@@ -19,6 +19,8 @@ To resume, read AGENTS.md, Home, Status and the active task and ADR. Inspect the
 
 The primary architecture conversation reviews both local checkouts for work that crosses the project boundary. In this workspace, `/Users/adityabhosale/Desktop/osu_event` is the authorized read-only source for the integrated app, and the Digital Twin checkout holds the registry pipeline and Obsidian notes. Check the relevant branch, revision and working tree before making cross-project recommendations. Separate conversations can share files on disk, but their private chat progress and any inaccessible worktrees or services need an explicit handoff. State any visibility gap as soon as it affects a status claim or decision. Use the branch or worktree path, revision and test evidence to verify the handoff directly where possible.
 
+Every Club Events implementation prompt names the existing app docs to update. For campus map work, use the relevant section of `web/README.md` for behavior, run and replay instructions, and data provenance. Use `WEEKLY_REFRESH.md` when the refresh procedure changes. Bring back the repo or worktree path, branch and commit, summary of changes and doc links, actual verification results with evidence paths, and remaining issues or decisions. The primary architecture conversation uses that handoff to review the work and update the relevant Obsidian notes. Link to app procedures in place.
+
 ## Develop engineering judgment
 
 Discuss consequential trade-offs, challenge assumptions with repository or data evidence, and review a meaningful failure case alongside the happy path. In a review, distinguish independently verified results, reported results and pending checks.

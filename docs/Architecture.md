@@ -24,6 +24,7 @@ flowchart TD
 - Keep the future location resolver pure and deterministic. Normalize strings, match reviewed names, aliases and addresses, extract room text only if supported, refuse ambiguous matches and audit results.
 - The future events adapter uses the verified Club Events source shape with event ID, title, organization, calendar dates, nullable times, nullable location text and the event detail path. Preserve the application's New York calendar semantics. Use fixtures for local work and keep production reads separately authorized.
 - Share canonical selection between map and keyboard-accessible list. Handle loading, errors and empty results in HTML.
+- The integrated map verifies snapshot bytes in the browser with Web Crypto. Device test setup must serve the fixture route in a secure context. Keep HTML event links usable when interactive map verification cannot complete. [Origin check](Status.md#map-usability)
 
 ## Registry contracts
 

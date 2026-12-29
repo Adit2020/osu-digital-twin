@@ -16,6 +16,6 @@
 - [Working with Codex](Workflow.md)
 
 ## Current objective
-The integrated fixture map opens on the Oval's lawns and paths. Thompson Library has a detailed 3D exterior and a closer entrance view. Next, add the same level of care to Ohio Union, where a visitor can also discover and open fixture events. [Current handoff](Status.md#thompson-library-exterior)
+The integrated fixture map connects Thompson Library, the Oval, South Oval, Ohio Union and High Street. Its browser usability checks passed and the opening remains within the 1.5 MB cold transfer budget. Next, correct the private preview setup and verify the flow on a physical phone and with a screen reader. [Current handoff](Status.md#map-usability)
 
 The repository is the source of truth. Obsidian is a view of these same Markdown files. Do not create a separate copy of the technical notes.
