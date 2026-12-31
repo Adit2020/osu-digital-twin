@@ -1,6 +1,6 @@
 # Architecture — proposal
 ## Design
-DT-001 established the feasibility of the local interactive map. DT-002 extended that viewer with a reviewed building registry. The [local Club Events integration](Status.md#club-events-map-route) uses a fixture-only `/map` route, a small projection from the existing server-side event reader and the existing event detail routes. It consumes the Digital Twin's pinned registry and geometry from a local snapshot directory. Event ingestion and storage stay in Club Events. Live integration and deployment require separate authorization.
+DT-001 established the feasibility of the local interactive map. DT-002 extended that viewer with a reviewed building registry. The [local Club Events integration](Status.md#integrated-local-club-events-pilot) uses a small server-side event projection and existing detail routes. The `/map` route supports fictional fixtures and an opt-in, read-only SQLite preview for a 28-day Eastern Time window. It consumes the Digital Twin's pinned registry and geometry from a local snapshot directory. Event ingestion and storage stay in Club Events. Production event access and deployment require separate authorization.
 
 Keep the registry and event resolver independent of rendering so the campus view can gain better landmark geometry, styling and camera interactions while preserving building references and the accessible list. Evaluate visual improvements against the [product launch checks](Product.md#launch-checks-proposed-set-after-spike) and $0 spending constraint.
 

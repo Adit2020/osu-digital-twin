@@ -16,6 +16,6 @@
 - [Working with Codex](Workflow.md)
 
 ## Current objective
-The integrated fixture map connects Thompson Library, the Oval, South Oval, Ohio Union and High Street. Its browser usability checks passed and the opening remains within the 1.5 MB cold transfer budget. Next, correct the private preview setup and verify the flow on a physical phone and with a screen reader. [Current handoff](Status.md#map-usability)
+The integrated map has an opt-in local SQLite event preview, search for all 14 reviewed buildings, and surroundings for each destination. The expanded scene meets the 1.5 MB cold transfer budget. Restore forward keyboard access to the selected landmark's event links before accepting the full milestone. [Current handoff](Status.md#expanded-campus-context)
 
 The repository is the source of truth. Obsidian is a view of these same Markdown files. Do not create a separate copy of the technical notes.
